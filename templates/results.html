@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Case Details</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">New Search</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h4>{{ case_type }} No. {{ case_number }}/{{ filing_year }}</h4>
+            </div>
+            <div class="card-body">
+                {% if case_data %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Case Information</h5>
+                            
+                            {% if case_data.parties %}
+                            <div class="mb-3">
+                                <strong>Parties:</strong>
+                                <p class="mt-1">{{ case_data.parties }}</p>
+                            </div>
+                            {% endif %}
+
+                            {% if case_data.status %}
+                            <div class="mb-3">
+                                <strong>Status:</strong>
+                                <span class="badge bg-primary">{{ case_data.status }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Important Dates</h5>
+                            
+                            {% if case_data.filing_date %}
+                            <div class="mb-3">
+                                <strong>Filing Date:</strong>
+                                <p class="mt-1">{{ case_data.filing_date.strftime('%d/%m/%Y') if case_data.filing_date else 'Not available' }}</p>
+                            </div>
+                            {% endif %}
+
+                            {% if case_data.next_hearing_date %}
+                            <div class="mb-3">
+                                <strong>Next Hearing:</strong>
+                                <p class="mt-1">{{ case_data.next_hearing_date.strftime('%d/%m/%Y') if case_data.next_hearing_date else 'Not scheduled' }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if case_data.latest_order_link %}
+                    <hr>
+                    <div class="row">
+                        <div class="col-12">
+                            <h5>Latest Order/Judgment</h5>
+                            <div class="d-flex align-items-center">
+                                <a href="{{ url_for('download_pdf', pdf_url=case_data.latest_order_link) }}" 
+                                   class="btn btn-success me-2">
+                                    📄 Download Latest Order
+                                </a>
+                                <small class="text-muted">PDF document</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                {% else %}
+                    <div class="alert alert-warning">
+                        <h5>No case data found</h5>
+                        <p>The case details could not be retrieved. This could be due to:</p>
+                        <ul>
+                            <li>Invalid case number or year</li>
+                            <li>Case not digitized in the system</li>
+                            <li>Temporary website issues</li>
+                        </ul>
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">Try Another Search</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">Search Court Cases</h3>
+                <small class="text-muted">Delhi District Court - eCourts Portal</small>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('search_case') }}" id="searchForm">
+                    <div class="mb-3">
+                        <label for="case_type" class="form-label">Case Type *</label>
+                        <select class="form-select" id="case_type" name="case_type" required>
+                            <option value="">Select Case Type</option>
+                            {% for case_type in case_types %}
+                                <option value="{{ case_type }}">{{ case_type }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="case_number" class="form-label">Case Number *</label>
+                        <input type="text" class="form-control" id="case_number" name="case_number" 
+                               placeholder="e.g., 123" required>
+                        <div class="form-text">Enter only the numeric part of the case number</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="filing_year" class="form-label">Filing Year *</label>
+                        <select class="form-select" id="filing_year" name="filing_year" required>
+                            <option value="">Select Year</option>
+                            {% for year in years %}
+                                <option value="{{ year }}">{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                            Search Case
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <h5>Instructions:</h5>
+            <ul class="list-unstyled">
+                <li>• Select the appropriate case type from the dropdown</li>
+                <li>• Enter the case number (numeric part only)</li>
+                <li>• Select the filing year</li>
+                <li>• Click "Search Case" to fetch details</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
