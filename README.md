@@ -30,4 +30,5 @@ This court was selected because:
 
 ### Installation
 
-1. **Clone the repository**
+Just **Clone the repository**
+
